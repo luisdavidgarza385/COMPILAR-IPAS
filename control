@@ -1,0 +1,9 @@
+Package: com.sensireyes.esp
+Name: Sensi Reyes
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Description: Sensi Reyes - overlay ESP / aim assist para Free Fire (iOS jailbreak). Menu oculto que se abre y cierra con 3 dedos, ESP de caja, esqueleto, nombre, distancia, vida, AIM y Stream mode (hide UI).
+Maintainer: sensi reyes
+Author: sensi reyes
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 14.0)

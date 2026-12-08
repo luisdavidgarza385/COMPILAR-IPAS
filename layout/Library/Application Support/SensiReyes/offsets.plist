@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>_nota</key>
+	<string>Rellena aqui tus offsets. Con los valores a 0 el menu arranca en MODO DEMO (cajas de prueba) para que veas que el overlay funciona. Los valores se escriben en hexadecimal como string o como entero: "0x1234AB" o 1192875.</string>
+
+	<key>imageName</key>
+	<string>UnityFramework</string>
+
+	<key>matchChain</key>
+	<array>
+		<string>0x0</string>
+	</array>
+
+	<key>localPlayerOff</key>
+	<string>0x0</string>
+	<key>entityListOff</key>
+	<string>0x0</string>
+	<key>entityCountOff</key>
+	<string>0x0</string>
+	<key>matrixOff</key>
+	<string>0x0</string>
+	<key>cameraOff</key>
+	<string>0x0</string>
+	<key>entityStride</key>
+	<string>0x8</string>
+
+	<key>posOff</key>
+	<string>0x0</string>
+	<key>headOff</key>
+	<string>0x0</string>
+	<key>healthOff</key>
+	<string>0x0</string>
+	<key>maxHealthOff</key>
+	<string>0x0</string>
+	<key>nameOff</key>
+	<string>0x0</string>
+	<key>teamOff</key>
+	<string>0x0</string>
+	<key>deadOff</key>
+	<string>0x0</string>
+	<key>knockedOff</key>
+	<string>0x0</string>
+	<key>rotationOff</key>
+	<string>0x0</string>
+
+	<key>matrixTranspose</key>
+	<false/>
+
+	<key>demoMode</key>
+	<true/>
+
+	<key>aimFov</key>
+	<integer>180</integer>
+	<key>aimSmooth</key>
+	<integer>3</integer>
+</dict>
+</plist>
