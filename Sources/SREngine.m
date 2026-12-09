@@ -23,16 +23,14 @@ static inline SRVec3 sr_lerp3(SRVec3 a, SRVec3 b, float t)
 /// `transpose` corrige el orden de la matriz segun el dump que estes usando.
 static BOOL sr_world_to_screen(const float m[16], SRVec3 p, CGSize size, CGPoint *out, BOOL transpose)
 {
-    float cx, cy, cz, cw;
+    float cx, cy, cw;
     if (transpose) {
         cx = m[0] * p.x + m[1] * p.y + m[2]  * p.z + m[3];
         cy = m[4] * p.x + m[5] * p.y + m[6]  * p.z + m[7];
-        cz = m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11];
         cw = m[12] * p.x + m[13] * p.y + m[14] * p.z + m[15];
     } else {
         cx = m[0] * p.x + m[4] * p.y + m[8]  * p.z + m[12];
         cy = m[1] * p.x + m[5] * p.y + m[9]  * p.z + m[13];
-        cz = m[2] * p.x + m[6] * p.y + m[10] * p.z + m[14];
         cw = m[3] * p.x + m[7] * p.y + m[11] * p.z + m[15];
     }
     if (cw < 0.05f) return NO;
