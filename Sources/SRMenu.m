@@ -618,17 +618,18 @@ static UIColor *SRCardColor(void)
     UIScrollView *misc = [self newPage];
     CGFloat y = 4.0;
 
+    __weak typeof(self) wself = self;
     y = [self addCard:@"Stream mode (hide UI)" key:@"stream" page:misc y:y onChange:^(BOOL on) {
-        [self applyStreamMode];
-        if (on) [self closePanel];
+        [wself applyStreamMode];
+        if (on) [wself closePanel];
     }];
     y = [self addCard:@"Vibración al abrir" key:@"haptic" page:misc y:y onChange:nil];
     y = [self addCard:@"Botón flotante (si falla el gesto)" key:@"fab" page:misc y:y onChange:^(BOOL on) {
-        [self updateFabVisibility];
+        [wself updateFabVisibility];
     }];
 
     y += 4;
-    y = [self addButton:@"Cerrar menú" page:misc y:y handler:^{ [self closePanel]; }];
+    y = [self addButton:@"Cerrar menú" page:misc y:y handler:^{ [wself closePanel]; }];
     y = [self addInfo:@"Abre y cierra con un toque de 3 dedos en cualquier parte de la pantalla."
                page:misc y:y];
     y = [self addStatusRow:misc y:y];
@@ -668,13 +669,13 @@ static UIColor *SRCardColor(void)
     // ================= 3 · TOOLS =================
     UIScrollView *tools = [self newPage];
     y = 4.0;
-    y = [self addButton:@"Recargar offsets" page:tools y:y handler:^{ [self reloadOffsets]; }];
+    y = [self addButton:@"Recargar offsets" page:tools y:y handler:^{ [wself reloadOffsets]; }];
     y = [self addCard:@"Modo DEMO" key:@"demo" page:tools y:y onChange:^(BOOL on) {
         SRConfig.shared.demoMode = on;
     }];
     y = [self addButton:@"Centrar menú" page:tools y:y handler:^{
-        self.panelDragged = NO;
-        [self layoutPanel];
+        wself.panelDragged = NO;
+        [wself layoutPanel];
     }];
     y = [self addStatusRow:tools y:y];
     [self finishPage:tools y:y];
@@ -684,11 +685,11 @@ static UIColor *SRCardColor(void)
     y = 4.0;
     y = [self addSlider:@"Tamaño del menú" key:@"menuScale" min:0.85 max:1.25 fmt:@"%.2f" page:cfg y:y
                onChange:^(CGFloat v) {
-        self.menuScale = v;
-        self.panelDragged = NO;
-        [self layoutPanel];
+        wself.menuScale = v;
+        wself.panelDragged = NO;
+        [wself layoutPanel];
     }];
-    y = [self addButton:@"Restablecer ajustes" page:cfg y:y handler:^{ [self resetAll]; }];
+    y = [self addButton:@"Restablecer ajustes" page:cfg y:y handler:^{ [wself resetAll]; }];
     y = [self addInfo:@"3 dedos: abrir / cerrar.\nArrastra desde el título para moverlo.\nStream mode oculta el ESP y el botón flotante."
                page:cfg y:y];
     [self finishPage:cfg y:y];
@@ -1026,7 +1027,7 @@ static UIColor *SRCardColor(void)
 
 - (void)applyStreamMode
 {
-    BOOL on = [self defaults].boolForKey(@"stream");
+    BOOL on = [[self defaults] boolForKey:@"stream"];
     SROverlay.shared.hideESP = on;
 
     if (on && self.panelOpen) [self closePanel];
