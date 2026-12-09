@@ -1,0 +1,56 @@
+format_version: "11"
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+
+app:
+  envs:
+    - THEOS: $HOME/theos
+
+workflows:
+  build:
+    steps:
+      - activate-ssh-key@4: {}
+      - git-clone@8: {}
+
+      - script@1:
+          title: Instalar Theos + SDKs
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -e
+
+                export THEOS=$HOME/theos
+
+                echo "--- Clonando Theos ---"
+                git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+
+                echo "--- Descargando SDKs ---"
+                mkdir -p "$THEOS/sdks"
+                curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.tar.gz \
+                  | tar xz -C /tmp
+                mv /tmp/sdks-master/*.sdk "$THEOS/sdks/"
+
+                echo "--- SDKs instalados ---"
+                ls "$THEOS/sdks"
+
+      - script@1:
+          title: Compilar .deb
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -e
+
+                export THEOS=$HOME/theos
+                export PATH="$THEOS/bin:$PATH"
+
+                echo "--- Compilando ---"
+                make clean || true
+                make package FINALPACKAGE=1
+
+                echo "--- Paquete generado ---"
+                ls -la packages/
+
+      - deploy-to-bitrise-io@2:
+          title: Subir .deb como artefacto
+          inputs:
+            - deploy_path: packages/
+            - is_compress: "true"
